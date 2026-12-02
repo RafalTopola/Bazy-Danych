@@ -40,6 +40,7 @@ INSERT INTO frakcje (nazwa, typ_frakcji, poziom_wplywow, status) VALUES
     -- Zwykli cywile
     ('Cywil', 'mieszkaniec', 5, 'aktywna');
 
+
 -- Dane dla tabeli dzielnice
 INSERT INTO dzielnice (nazwa, poziom_zagrozenia) VALUES
     -- Główne dzielnice Night City
@@ -241,7 +242,7 @@ INSERT INTO kontrakty (tytul, typ_kontraktu, dzielnica_id, stawka_eurodolary, st
     ('Ostatni rozkaz w Dogtown', 'eliminacja', (SELECT id FROM dzielnice WHERE nazwa = 'Dogtown'), 71000.00, 'otwarty');
 
 
--- Dane dla tabeli łącznikowej kontrakt_postacie (wszystkie 100 kontraktów; wyłącznie postacie z tabeli postacie)
+-- Dane dla tabeli łącznikowej kontrakt_postacie 
 INSERT INTO kontrakt_postacie (kontrakt_id, postac_id, rola_w_kontrakcie) VALUES
     -- WATSON 
     ((SELECT id FROM kontrakty WHERE tytul = 'Ostatnia taka robota'), (SELECT id FROM postacie WHERE nazwa = 'V'), 'wykonawca'),
