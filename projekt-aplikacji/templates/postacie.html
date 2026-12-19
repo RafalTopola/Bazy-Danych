@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pl">
+
+<head>
+  <meta charset="utf-8">
+  <title>Postacie</title>
+</head>
+
+<body>
+  <h1>Postacie Cyberpunk 2077:</h1>
+
+  <table border="1" cellpadding="6">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nazwa</th>
+        <th>Specjalizacja</th>
+        <th>Reputacja</th>
+        <th>Frakcja</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      {% for p in postacie %}
+      <tr>
+        <td>{{ p.id }}</td>
+        <td>{{ p.nazwa }}</td>
+        <td>{{ p.specjalizacja }}</td>
+        <td>{{ p.reputacja }}</td>
+        <td>{{ p.frakcja }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <!-- soon -->
+</body>
+</html>
