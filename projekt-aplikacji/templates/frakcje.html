@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pl">
+
+
+<head>
+  <meta charset="utf-8">
+  <title>Frakcje</title>
+</head>
+
+
+<body>
+  <nav>
+    <a href="{{ url_for('index') }}">Główna</a>
+    <a href="{{ url_for('postacie') }}">Postacie</a>
+    <a href="{{ url_for('kontrakty') }}">Kontrakty</a> 
+  </nav>
+  <h1>Frakcje</h1>
+
+
+  <form method="get" action="{{ url_for('frakcje') }}">
+  <input type="text" name="q" value="{{ q or '' }}" placeholder="Szukaj...">
+
+  <select name="sort">
+    <option value="id" {% if sort == 'id' %}selected{% endif %}>ID</option>
+    <option value="nazwa" {% if sort == 'nazwa' %}selected{% endif %}>Nazwa</option>
+    <option value="typ_frakcji" {% if sort == 'typ_frakcji' %}selected{% endif %}>Typ frakcji</option>
+    <option value="poziom_wplywow" {% if sort == 'poziom_wplywow' %}selected{% endif %}>Poziom wpływów</option>
+    <option value="status" {% if sort == 'status' %}selected{% endif %}>Status</option>
+  </select>
+
+  <select name="direction">
+    <option value="asc" {% if direction == 'asc' %}selected{% endif %}>Rosnąco</option>
+    <option value="desc" {% if direction == 'desc' %}selected{% endif %}>Malejąco</option>
+  </select>
+
+  <button type="submit">Zastosuj</button>
+  <a href="{{ url_for('frakcje') }}"><button type="button">Reset</button></a>
+</form>
+
+
+  {% if frakcje %}
+    <table border="1" cellpadding="6">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nazwa</th>
+          <th>Typ</th>
+          <th>Wpływy</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for f in frakcje %}
+          <tr>
+            <td>{{ f.id }}</td>
+            <td>{{ f.nazwa }}</td>
+            <td>{{ f.typ_frakcji }}</td>
+            <td>{{ f.poziom_wplywow }}</td>
+            <td>{{ f.status }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>Brak frakcji do wyświetlenia.</p>
+  {% endif %}
+</body>
+</html>

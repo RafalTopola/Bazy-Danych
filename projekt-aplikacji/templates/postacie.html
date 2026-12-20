@@ -1,13 +1,42 @@
 <!doctype html>
 <html lang="pl">
 
+
 <head>
   <meta charset="utf-8">
   <title>Postacie</title>
 </head>
 
+
 <body>
+  <nav>
+    <a href="{{ url_for('index') }}">Główna</a>
+    <a href="{{ url_for('frakcje') }}">Frakcje</a>
+    <a href="{{ url_for('kontrakty') }}">Kontrakty</a>
+  </nav>
   <h1>Postacie Cyberpunk 2077:</h1>
+
+
+  <form method="get" action="{{ url_for('postacie') }}">
+  <input type="text" name="q" value="{{ q or '' }}" placeholder="Szukaj...">
+
+  <select name="sort">
+    <option value="id" {% if sort == 'id' %}selected{% endif %}>ID</option>
+    <option value="nazwa" {% if sort == 'nazwa' %}selected{% endif %}>Nazwa</option>
+    <option value="specjalizacja" {% if sort == 'specjalizacja' %}selected{% endif %}>Specjalizacja</option>
+    <option value="frakcja" {% if sort == 'frakcja' %}selected{% endif %}>Frakcja</option>
+    <option value="reputacja" {% if sort == 'reputacja' %}selected{% endif %}>Reputacja</option>
+  </select>
+
+  <select name="direction">
+    <option value="asc" {% if direction == 'asc' %}selected{% endif %}>Rosnąco</option>
+    <option value="desc" {% if direction == 'desc' %}selected{% endif %}>Malejąco</option>
+  </select>
+
+  <button type="submit">Zastosuj</button>
+  <a href="{{ url_for('postacie') }}"><button type="button">Reset</button></a>
+</form>
+
 
   <table border="1" cellpadding="6">
     <thead>
@@ -33,6 +62,6 @@
     </tbody>
   </table>
 
-  <!-- soon -->
+  
 </body>
 </html>
