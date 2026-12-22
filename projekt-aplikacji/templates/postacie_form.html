@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pl">
+
+
+<head>
+    <meta charset="utf-8">
+    <title>{{ 'Nowa postać' if tryb == 'dodaj' else 'Edytuj postać' }}</title>
+</head>
+
+
+<body>
+    <h1>{{ 'Nowa postać' if tryb == 'dodaj' else 'Edytuj postać' }}</h1>
+
+    <!-- Wyświetlanie komunikatów flash (np. błędów walidacji lub bazy) -->
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+    <ul>
+        {% for message in messages %}
+        <li>{{ message }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+    {% endwith %}
+
+
+    <form method="post">
+        <p>
+            <label>Nazwa:</label><br>
+            <input type="text" name="nazwa" maxlength="100" value="{{ postac.nazwa or '' }}" required>
+        </p>
+        <p>
+            <label>Specjalizacja:</label><br>
+            <input type="text" name="specjalizacja" maxlength="100" value="{{ postac.specjalizacja or '' }}" required>
+        </p>
+        <p>
+            <label>Frakcja:</label><br>
+            <select name="frakcja_id" required>
+                <option value="" disabled {% if not postac.frakcja_id %}selected{% endif %}>-- wybierz frakcję --
+                </option>
+                {% for f in frakcje %}
+                <!-- Porównanie przez |string, bo z bazy przychodzi int, a po błędzie z robocza przychodzi str -->
+                <option value="{{ f.id }}" {% if postac.frakcja_id|string==f.id|string %}selected{% endif %}>
+                    {{ f.nazwa }}
+                </option>
+                {% endfor %}
+            </select>
+        </p>
+        <p>
+            <label>Reputacja:</label><br>
+            <input type="number" name="reputacja" min="0" max="50"
+                value="{{ postac.reputacja if postac.reputacja is not none else 0 }}" required>
+        </p>
+        <button type="submit">{{ 'Dodaj' if tryb == 'dodaj' else 'Zapisz zmiany' }}</button>
+        <a href="{{ url_for('postacie') }}"><button type="button">Anuluj</button></a>
+    </form>
+
+
+</body>
+</html>

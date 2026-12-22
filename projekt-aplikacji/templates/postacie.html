@@ -18,26 +18,26 @@
 
 
   <form method="get" action="{{ url_for('postacie') }}">
-  <input type="text" name="q" value="{{ q or '' }}" placeholder="Szukaj...">
+    <input type="text" name="q" value="{{ q or '' }}" placeholder="Szukaj...">
 
-  <select name="sort">
-    <option value="id" {% if sort == 'id' %}selected{% endif %}>ID</option>
-    <option value="nazwa" {% if sort == 'nazwa' %}selected{% endif %}>Nazwa</option>
-    <option value="specjalizacja" {% if sort == 'specjalizacja' %}selected{% endif %}>Specjalizacja</option>
-    <option value="frakcja" {% if sort == 'frakcja' %}selected{% endif %}>Frakcja</option>
-    <option value="reputacja" {% if sort == 'reputacja' %}selected{% endif %}>Reputacja</option>
-  </select>
+    <select name="sort">
+      <option value="id" {% if sort == 'id' %}selected{% endif %}>ID</option>
+      <option value="nazwa" {% if sort == 'nazwa' %}selected{% endif %}>Nazwa</option>
+      <option value="specjalizacja" {% if sort == 'specjalizacja' %}selected{% endif %}>Specjalizacja</option>
+      <option value="frakcja" {% if sort == 'frakcja' %}selected{% endif %}>Frakcja</option>
+      <option value="reputacja" {% if sort == 'reputacja' %}selected{% endif %}>Reputacja</option>
+    </select>
 
-  <select name="direction">
-    <option value="asc" {% if direction == 'asc' %}selected{% endif %}>Rosnąco</option>
-    <option value="desc" {% if direction == 'desc' %}selected{% endif %}>Malejąco</option>
-  </select>
+    <select name="direction">
+      <option value="asc" {% if direction == 'asc' %}selected{% endif %}>Rosnąco</option>
+      <option value="desc" {% if direction == 'desc' %}selected{% endif %}>Malejąco</option>
+    </select>
 
-  <button type="submit">Zastosuj</button>
-  <a href="{{ url_for('postacie') }}"><button type="button">Reset</button></a>
-</form>
+    <button type="submit">Zastosuj</button>
+    <a href="{{ url_for('postacie') }}"><button type="button">Reset</button></a>
+  </form>
 
-
+  {% if postacie %}
   <table border="1" cellpadding="6">
     <thead>
       <tr>
@@ -46,6 +46,7 @@
         <th>Specjalizacja</th>
         <th>Reputacja</th>
         <th>Frakcja</th>
+        <th>Akcje</th>
       </tr>
     </thead>
 
@@ -57,11 +58,21 @@
         <td>{{ p.specjalizacja }}</td>
         <td>{{ p.reputacja }}</td>
         <td>{{ p.frakcja }}</td>
+        <td>
+              <a href="{{ url_for('postacie_edytuj', postac_id=p.id) }}"><button type="button">Edytuj</button></a>
+              <form method="post" action="{{ url_for('postacie_usun', postac_id=p.id) }}" style="display:inline;">
+                <button type="submit" onclick="return confirm('Na pewno usunąć tę postać?')">Usuń</button>
+              </form>
+        </td>
       </tr>
       {% endfor %}
     </tbody>
   </table>
+  {% else %}
+    <p>Brak postaci do wyświetlenia!</p>
+  {% endif %}
 
+  <p><a href="{{ url_for('postacie_nowa') }}"><button type="button">Dodaj nowa postać</button></a></p>
   
 </body>
 </html>

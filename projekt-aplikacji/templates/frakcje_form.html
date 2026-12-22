@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pl">
+
+
+<head>
+  <meta charset="utf-8">
+  <title>{{ 'Nowa frakcja' if tryb == 'dodaj' else 'Edytuj frakcję' }}</title>
+</head>
+
+
+<body>
+  <h1>{{ 'Nowa frakcja' if tryb == 'dodaj' else 'Edytuj frakcję' }}</h1>
+
+  <!-- Wyświetlanie komunikatów flash (np. błędów walidacji lub bazy) -->
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <ul>
+        {% for message in messages %}
+          <li>{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% endwith %}
+
+
+  <form method="post">
+    <p>
+      <label>Nazwa:</label><br>
+      <input type="text" name="nazwa" maxlength="100" value="{{ frakcja.nazwa or '' }}" required>
+    </p>
+    <p>
+      <label>Typ frakcji:</label><br>
+      <input type="text" name="typ_frakcji" maxlength="100" value="{{ frakcja.typ_frakcji or '' }}" required>
+    </p>
+    <p>
+      <label>Poziom wpływów:</label><br>
+      <input
+        type="number"
+        name="poziom_wplywow"
+        min="0"
+        max="100"
+        value="{{ frakcja.poziom_wplywow if frakcja.poziom_wplywow is not none else 50 }}"
+        required
+      >
+    </p>
+    <p>
+      <label>Status:</label><br>
+      <select name="status" required>
+        <option value="aktywna" {% if (frakcja.status or 'aktywna') == 'aktywna' %}selected{% endif %}>
+          aktywna
+        </option>
+        <option value="upadla" {% if frakcja.status == 'upadla' %}selected{% endif %}>
+          upadla
+        </option>
+      </select>
+    </p>
+    <button type="submit">{{ 'Dodaj' if tryb == 'dodaj' else 'Zapisz zmiany' }}</button>
+    <a href="{{ url_for('frakcje') }}"><button type="button">Anuluj</button></a>
+  </form>
+
+
+</body>
+</html>

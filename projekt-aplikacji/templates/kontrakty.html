@@ -18,56 +18,58 @@
 
 
   <form method="get" action="{{ url_for('kontrakty') }}">
-  <input type="text" name="q" value="{{ q or '' }}" placeholder="Szukaj...">
+    <input type="text" name="q" value="{{ q or '' }}" placeholder="Szukaj...">
 
-  <select name="sort">
-    <option value="id" {% if sort == 'id' %}selected{% endif %}>ID</option>
-    <option value="tytul" {% if sort == 'tytul' %}selected{% endif %}>Tytuł</option>
-    <option value="typ_kontraktu" {% if sort == 'typ_kontraktu' %}selected{% endif %}>Typ kontraktu</option>
-    <option value="dzielnica" {% if sort == 'dzielnica' %}selected{% endif %}>Dzielnica</option>
-    <option value="stawka_eurodolary" {% if sort == 'stawka_eurodolary' %}selected{% endif %}>Stawka (eurodolary)</option>
-    <option value="status" {% if sort == 'status' %}selected{% endif %}>Status</option>
-  </select>
+    <select name="sort">
+      <option value="id" {% if sort == 'id' %}selected{% endif %}>ID</option>
+      <option value="tytul" {% if sort == 'tytul' %}selected{% endif %}>Tytuł</option>
+      <option value="typ_kontraktu" {% if sort == 'typ_kontraktu' %}selected{% endif %}>Typ kontraktu</option>
+      <option value="dzielnica" {% if sort == 'dzielnica' %}selected{% endif %}>Dzielnica</option>
+      <option value="stawka_eurodolary" {% if sort == 'stawka_eurodolary' %}selected{% endif %}>Stawka (eurodolary)</option>
+      <option value="status" {% if sort == 'status' %}selected{% endif %}>Status</option>
+    </select>
 
-  <select name="direction">
-    <option value="asc" {% if direction == 'asc' %}selected{% endif %}>Rosnąco</option>
-    <option value="desc" {% if direction == 'desc' %}selected{% endif %}>Malejąco</option>
-  </select>
+    <select name="direction">
+      <option value="asc" {% if direction == 'asc' %}selected{% endif %}>Rosnąco</option>
+      <option value="desc" {% if direction == 'desc' %}selected{% endif %}>Malejąco</option>
+    </select>
 
-  <button type="submit">Zastosuj</button>
-  <a href="{{ url_for('kontrakty') }}"><button type="button">Reset</button></a>
-</form>
+    <button type="submit">Zastosuj</button>
+    <a href="{{ url_for('kontrakty') }}"><button type="button">Reset</button></a>
+  </form>
 
 
   {% if kontrakty %}
-    <table border="1" cellpadding="6">
-      <thead>
+  <table border="1" cellpadding="6">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Tytuł</th>
+        <th>Typ</th>
+        <th>Dzielnica</th>
+        <th>Stawka (E$)</th>
+        <th>Status</th>
+        <th>soon</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for k in kontrakty %}
         <tr>
-          <th>ID</th>
-          <th>Tytuł</th>
-          <th>Typ</th>
-          <th>Dzielnica</th>
-          <th>Stawka (E$)</th>
-          <th>Status</th>
-          <th>Szczegóły / N:M</th>
+          <td>{{ k.id }}</td>
+          <td>{{ k.tytul }}</td>
+          <td>{{ k.typ_kontraktu }}</td>
+          <td>{{ k.dzielnica_nazwa }}</td>
+          <td>{{ k.stawka_eurodolary }}</td>
+          <td>{{ k.status }}</td>
+          <td><a href="/kontrakty/{{ k.id }}">Przypisania</a></td>
         </tr>
-      </thead>
-      <tbody>
-        {% for k in kontrakty %}
-          <tr>
-            <td>{{ k.id }}</td>
-            <td>{{ k.tytul }}</td>
-            <td>{{ k.typ_kontraktu }}</td>
-            <td>{{ k.dzielnica_nazwa }}</td>
-            <td>{{ k.stawka_eurodolary }}</td>
-            <td>{{ k.status }}</td>
-            <td><a href="/kontrakty/{{ k.id }}">Przypisania</a></td>
-          </tr>
-        {% endfor %}
-      </tbody>
-    </table>
+      {% endfor %}
+    </tbody>
+  </table>
   {% else %}
     <p>Brak kontraktów do wyświetlenia.</p>
   {% endif %}
+
+  
 </body>
 </html>
