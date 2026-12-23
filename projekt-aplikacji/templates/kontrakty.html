@@ -49,7 +49,7 @@
         <th>Dzielnica</th>
         <th>Stawka (E$)</th>
         <th>Status</th>
-        <th>soon</th>
+        <th>Szczegóły</th>
       </tr>
     </thead>
     <tbody>
@@ -61,7 +61,7 @@
           <td>{{ k.dzielnica_nazwa }}</td>
           <td>{{ k.stawka_eurodolary }}</td>
           <td>{{ k.status }}</td>
-          <td><a href="/kontrakty/{{ k.id }}">Przypisania</a></td>
+          <td><a href="{{ url_for('kontrakt_szczegoly', kontrakt_id=k.id) }}"><button type="button">Wejdz</button></a></td>
         </tr>
       {% endfor %}
     </tbody>

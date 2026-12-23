@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pl">
+
+
+<head>
+    <meta charset="utf-8">
+    <title>Zestawienia</title>
+</head>
+
+
+<body>
+    <nav>
+        <a href="{{ url_for('index') }}">Główna</a>
+        <a href="{{ url_for('postacie') }}">Postacie</a>
+        <a href="{{ url_for('frakcje') }}">Frakcje</a>
+        <a href="{{ url_for('kontrakty') }}">Kontrakty</a>
+        <a href="{{ url_for('zestawienia') }}">Zestawienia</a>
+    </nav>
+    <h1>Zestawienia <!-- (GROUP BY) --></h1>
+
+
+    <h2>Kontrakty według dzielnic</h2>
+    {% if kontrakty_dzielnice %}
+    <table border="1" cellpadding="6">
+        <thead>
+            <tr>
+                <th>Dzielnica</th>
+                <th>Zagrożenie</th>
+                <th>Liczba kontraktów</th>
+                <th>Suma stawek (E$)</th>
+                <th>Średnia stawka (E$)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in kontrakty_dzielnice %}
+            <tr>
+                <td>{{ row.dzielnica }}</td>
+                <td>{{ row.poziom_zagrozenia }}/10</td>
+                <td>{{ row.liczba_kontraktow }}</td>
+                <td>{{ "%.2f"|format(row.suma_stawek) }}</td>
+                <td>{{ "%.2f"|format(row.srednia_stawka) }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>Brak danych do zestawienia.</p>
+    {% endif %}
+
+
+    <h2>Postacie według frakcji</h2>
+    {% if postacie_frakcje %}
+    <table border="1" cellpadding="6">
+        <thead>
+            <tr>
+                <th>Frakcja</th>
+                <th>Status</th>
+                <th>Liczba postaci</th>
+                <th>Średnia reputacja</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in postacie_frakcje %}
+            <tr>
+                <td>{{ row.frakcja }}</td>
+                <td>{{ row.status }}</td>
+                <td>{{ row.liczba_postaci }}</td>
+                <td>{{ row.srednia_reputacja }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>Brak danych do zestawienia.</p>
+    {% endif %}
+
+
+</body>
+</html>

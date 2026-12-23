@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pl">
+
+
+<head>
+    <meta charset="utf-8">
+    <title>Kontrakt: {{ kontrakt.tytul }}</title>
+</head>
+
+
+<body>
+    <nav>
+        <a href="{{ url_for('index') }}">Główna</a>
+        <a href="{{ url_for('postacie') }}">Postacie</a>
+        <a href="{{ url_for('frakcje') }}">Frakcje</a>
+        <a href="{{ url_for('kontrakty') }}">Kontrakty</a>
+    </nav>
+    <h1>{{ kontrakt.tytul }}</h1>
+
+
+    <!-- Wyświetlanie komunikatów flash (np. duplikat w relacji N:M lub błąd walidacji) -->
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+    <ul>
+        {% for message in messages %}
+        <li>{{ message }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+    {% endwith %}
+
+
+    <h2>Szczegóły kontraktu</h2>
+    <ul>
+        <li><strong>Typ:</strong> {{ kontrakt.typ_kontraktu }}</li>
+        <li><strong>Dzielnica:</strong> {{ kontrakt.dzielnica_nazwa }} (zagrożenie: {{ kontrakt.poziom_zagrozenia }}/10)
+        </li>
+        <li><strong>Stawka:</strong> {{ kontrakt.stawka_eurodolary }} E$</li>
+        <li><strong>Status:</strong> {{ kontrakt.status }}</li>
+    </ul>
+
+
+    <h2>Przypisane postacie</h2>
+    {% if przypisane %}
+    <table border="1" cellpadding="6">
+        <thead>
+            <tr>
+                <th>Postać</th>
+                <th>Specjalizacja</th>
+                <th>Rola w kontrakcie</th>
+                <th>Akcje</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in przypisane %}
+            <tr>
+                <td>{{ p.nazwa }}</td>
+                <td>{{ p.specjalizacja }}</td>
+                <td>{{ p.rola_w_kontrakcie }}</td>
+                <td>
+                    <form method="post"
+                        action="{{ url_for('kontrakt_postac_usun', kontrakt_id=kontrakt.id, postac_id=p.postac_id) }}"
+                        style="display:inline;">
+                        <button type="submit" onclick="return confirm('Wypisać tę postać z kontraktu?')">Usuń</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>Brak przypisanych postaci do tego kontraktu.</p>
+    {% endif %}
+
+
+    <h2>Przypisz postać</h2>
+    <form method="post">
+        <p>
+            <label>Postać:</label><br>
+            <select name="postac_id" required>
+                <option value="" disabled selected>-- wybierz postać --</option>
+                {% for p in postacie %}
+                <option value="{{ p.id }}">{{ p.nazwa }}</option>
+                {% endfor %}
+            </select>
+        </p>
+        <p>
+            <label>Rola w kontrakcie:</label><br>
+            <input type="text" name="rola_w_kontrakcie" maxlength="100" placeholder="np. wykonawca, zleceniodawca"
+                required>
+        </p>
+        <button type="submit">Przypisz</button>
+        <a href="{{ url_for('kontrakty') }}"><button type="button">Powrót do listy</button></a>
+    </form>
+
+
+</body>
+</html>

@@ -414,7 +414,7 @@ def frakcje_edytuj(frakcja_id):
                 return render_template("frakcje_form.html", tryb="edytuj", frakcja=robocza)
 
             try:
-                # UPDATE zmienia tylko rekord o konkretnym id; bez WHERE nadpisałby całą tabelę
+                # UPDATE zmienia tylko rekord o konkretnym id, bez WHERE nadpisałby całą tabelę
                 cur = conn.execute(
                     """
                     UPDATE frakcje
@@ -535,6 +535,166 @@ def kontrakty():
         q=q,
         sort=sort_key,
         direction=direction,
+    )
+
+
+@app.route("/kontrakty/<int:kontrakt_id>", methods=["GET", "POST"])
+def kontrakt_szczegoly(kontrakt_id):
+    conn = get_connection()
+    try:
+        if request.method == "POST":
+            surowy_postac_id = request.form["postac_id"].strip()
+            rola = request.form["rola_w_kontrakcie"].strip()
+
+            try:
+                postac_id = int(surowy_postac_id)
+            except ValueError:
+                flash("Wybierz poprawną postać z listy.")
+                return redirect(url_for("kontrakt_szczegoly", kontrakt_id=kontrakt_id))
+
+            if not rola:
+                flash("Rola w kontrakcie jest wymagana.")
+                return redirect(url_for("kontrakt_szczegoly", kontrakt_id=kontrakt_id))
+            if len(rola) > 100:
+                flash("Rola w kontrakcie może mieć maksymalnie 100 znaków.")
+                return redirect(url_for("kontrakt_szczegoly", kontrakt_id=kontrakt_id))
+
+            try:
+                # Klucz główny (kontrakt_id, postac_id) blokuje duplikat tej samej postaci w kontrakcie
+                conn.execute(
+                    """
+                    INSERT INTO kontrakt_postacie (kontrakt_id, postac_id, rola_w_kontrakcie)
+                    VALUES (%s, %s, %s)
+                    """,
+                    [kontrakt_id, postac_id, rola],
+                )
+                conn.commit()
+                flash("Przypisano postać do kontraktu.")
+            except Exception:
+                conn.rollback()
+                flash("Nie udało się przypisać postaci (być może jest już przypisana do tego kontraktu).")
+
+            return redirect(url_for("kontrakt_szczegoly", kontrakt_id=kontrakt_id))
+
+        kontrakt = conn.execute(
+            """
+            SELECT
+                k.id,
+                k.tytul,
+                k.typ_kontraktu,
+                d.nazwa AS dzielnica_nazwa,
+                d.poziom_zagrozenia,
+                k.stawka_eurodolary,
+                k.status
+            FROM kontrakty k
+            JOIN dzielnice d ON k.dzielnica_id = d.id
+            WHERE k.id = %s
+            """,
+            [kontrakt_id],
+        ).fetchone()
+
+        if kontrakt is None:
+            flash("Nie znaleziono takiego kontraktu.")
+            return redirect(url_for("kontrakty"))
+
+        # JOIN łączy tabelę łączącą z postaciami, żeby pokazać nazwy zamiast samych ID
+        przypisane = conn.execute(
+            """
+            SELECT
+                p.id AS postac_id,
+                p.nazwa,
+                p.specjalizacja,
+                kp.rola_w_kontrakcie
+            FROM kontrakt_postacie kp
+            JOIN postacie p ON kp.postac_id = p.id
+            WHERE kp.kontrakt_id = %s
+            ORDER BY p.nazwa ASC
+            """,
+            [kontrakt_id],
+        ).fetchall()
+
+        postacie_lista = conn.execute(
+            "SELECT id, nazwa FROM postacie ORDER BY nazwa ASC"
+        ).fetchall()
+
+        return render_template(
+            "kontrakt_szczegoly.html",
+            kontrakt=kontrakt,
+            przypisane=przypisane,
+            postacie=postacie_lista,
+        )
+    finally:
+        conn.close()
+
+
+@app.route("/kontrakty/<int:kontrakt_id>/usun/<int:postac_id>", methods=["POST"])
+def kontrakt_postac_usun(kontrakt_id, postac_id):
+    conn = get_connection()
+    try:
+        # Usuwa tylko powiązanie w tabeli łączącej, nie samą postać ani kontrakt
+        cur = conn.execute(
+            """
+            DELETE FROM kontrakt_postacie
+            WHERE kontrakt_id = %s AND postac_id = %s
+            """,
+            [kontrakt_id, postac_id],
+        )
+        if cur.rowcount == 0:
+            conn.rollback()
+            flash("Nie znaleziono takiego przypisania.")
+            return redirect(url_for("kontrakt_szczegoly", kontrakt_id=kontrakt_id))
+
+        conn.commit()
+        flash("Usunięto przypisanie postaci z kontraktu.")
+    except Exception:
+        conn.rollback()
+        flash("Nie udało się usunąć przypisania.")
+    finally:
+        conn.close()
+
+    return redirect(url_for("kontrakt_szczegoly", kontrakt_id=kontrakt_id))
+
+
+@app.route("/zestawienia")
+def zestawienia():
+    conn = get_connection()
+    try:
+        # LEFT JOIN + GROUP BY zachowuje dzielnice bez kontraktów (zamiast je gubić)
+        kontrakty_dzielnice = conn.execute(
+            """
+            SELECT
+                d.nazwa AS dzielnica,
+                d.poziom_zagrozenia,
+                COUNT(k.id) AS liczba_kontraktow,
+                COALESCE(SUM(k.stawka_eurodolary), 0) AS suma_stawek,
+                COALESCE(AVG(k.stawka_eurodolary), 0) AS srednia_stawka
+            FROM dzielnice d
+            LEFT JOIN kontrakty k ON k.dzielnica_id = d.id
+            GROUP BY d.id, d.nazwa, d.poziom_zagrozenia
+            ORDER BY liczba_kontraktow DESC, d.nazwa ASC
+            """
+        ).fetchall()
+
+        postacie_frakcje = conn.execute(
+            """
+            SELECT
+                f.nazwa AS frakcja,
+                f.status,
+                COUNT(p.id) AS liczba_postaci,
+                COALESCE(ROUND(AVG(p.reputacja), 1), 0) AS srednia_reputacja
+            FROM frakcje f
+            LEFT JOIN postacie p ON p.frakcja_id = f.id
+            GROUP BY f.id, f.nazwa, f.status
+            ORDER BY liczba_postaci DESC, f.nazwa ASC
+            """
+        ).fetchall()
+    finally:
+        conn.close()
+
+    return render_template(
+        "zestawienia.html",
+        kontrakty_dzielnice=kontrakty_dzielnice,
+        postacie_frakcje=postacie_frakcje,
     )
 
 
