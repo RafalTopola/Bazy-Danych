@@ -5,18 +5,22 @@
 <head>
   <meta charset="utf-8">
   <title>Frakcje</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 
 <body>
+  <h1>Frakcje</h1>
+
+
   <nav>
     <a href="{{ url_for('index') }}">Główna</a>
     <a href="{{ url_for('postacie') }}">Postacie</a>
-    <a href="{{ url_for('kontrakty') }}">Kontrakty</a> 
+    <a href="{{ url_for('kontrakty') }}">Kontrakty</a>
+    <a href="{{ url_for('zestawienia') }}">Zestawienia</a> 
   </nav>
-  <h1>Frakcje</h1>
   
-
+  
   <form method="get" action="{{ url_for('frakcje') }}">
     <input type="text" name="q" value="{{ q or '' }}" placeholder="Szukaj...">
 
@@ -35,6 +39,7 @@
 
     <button type="submit">Zastosuj</button>
     <a href="{{ url_for('frakcje') }}"><button type="button">Reset</button></a>
+    <a href="{{ url_for('frakcje_nowa') }}"><button type="button">Dodaj nowa frakcję</button></a>
   </form>
 
 
@@ -72,8 +77,6 @@
     <p>Brak frakcji do wyświetlenia!</p>
   {% endif %}
 
-  <p><a href="{{ url_for('frakcje_nowa') }}"><button type="button">Dodaj nowa frakcję</button></a></p>
-
-
+  
 </body>
 </html>

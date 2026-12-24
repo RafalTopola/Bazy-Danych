@@ -5,20 +5,22 @@
 <head>
   <meta charset="utf-8">
   <title>Cyberpunk 2077</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 
 <body>
-  <h1>Centrum danych</h1>
-  <p>Wybierz widok, który chcesz przejrzeć.</p>
-
+  <h1>Centrum danych o Cyberpunk 2077</h1>
+  
+  
   <nav>
     <a href="{{ url_for('postacie') }}">Postacie</a>
     <a href="{{ url_for('frakcje') }}">Frakcje</a>
     <a href="{{ url_for('kontrakty') }}">Kontrakty</a>
     <a href="{{ url_for('zestawienia') }}">Zestawienia</a>
   </nav>
-
+<img src="{{ url_for('static', filename='grafiki/cyberpunk_main.png') }}" alt="Cyberpunk 2077" class="cyberpunk-main">
   
+
 </body>
 </html>

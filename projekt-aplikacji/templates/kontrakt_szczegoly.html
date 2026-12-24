@@ -5,16 +5,11 @@
 <head>
     <meta charset="utf-8">
     <title>Kontrakt: {{ kontrakt.tytul }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 
 <body>
-    <nav>
-        <a href="{{ url_for('index') }}">Główna</a>
-        <a href="{{ url_for('postacie') }}">Postacie</a>
-        <a href="{{ url_for('frakcje') }}">Frakcje</a>
-        <a href="{{ url_for('kontrakty') }}">Kontrakty</a>
-    </nav>
     <h1>{{ kontrakt.tytul }}</h1>
 
 

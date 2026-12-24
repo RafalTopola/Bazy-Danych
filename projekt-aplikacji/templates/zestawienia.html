@@ -5,19 +5,21 @@
 <head>
     <meta charset="utf-8">
     <title>Zestawienia</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 
 <body>
+    <h1>Zestawienia <!-- (GROUP BY) --></h1>
+
+
     <nav>
         <a href="{{ url_for('index') }}">Główna</a>
         <a href="{{ url_for('postacie') }}">Postacie</a>
         <a href="{{ url_for('frakcje') }}">Frakcje</a>
         <a href="{{ url_for('kontrakty') }}">Kontrakty</a>
-        <a href="{{ url_for('zestawienia') }}">Zestawienia</a>
     </nav>
-    <h1>Zestawienia <!-- (GROUP BY) --></h1>
-
+    
 
     <h2>Kontrakty według dzielnic</h2>
     {% if kontrakty_dzielnice %}

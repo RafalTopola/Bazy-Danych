@@ -5,17 +5,21 @@
 <head>
   <meta charset="utf-8">
   <title>Postacie</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 
 <body>
+  <h1>Postacie Cyberpunk 2077</h1>
+
+
   <nav>
     <a href="{{ url_for('index') }}">Główna</a>
     <a href="{{ url_for('frakcje') }}">Frakcje</a>
     <a href="{{ url_for('kontrakty') }}">Kontrakty</a>
+    <a href="{{ url_for('zestawienia') }}">Zestawienia</a>
   </nav>
-  <h1>Postacie Cyberpunk 2077:</h1>
-
+  
 
   <form method="get" action="{{ url_for('postacie') }}">
     <input type="text" name="q" value="{{ q or '' }}" placeholder="Szukaj...">
@@ -35,7 +39,9 @@
 
     <button type="submit">Zastosuj</button>
     <a href="{{ url_for('postacie') }}"><button type="button">Reset</button></a>
+    <a href="{{ url_for('postacie_nowa') }}"><button type="button">Dodaj nowa postać</button></a>
   </form>
+
 
   {% if postacie %}
   <table border="1" cellpadding="6">
@@ -72,7 +78,6 @@
     <p>Brak postaci do wyświetlenia!</p>
   {% endif %}
 
-  <p><a href="{{ url_for('postacie_nowa') }}"><button type="button">Dodaj nowa postać</button></a></p>
   
 </body>
 </html>
