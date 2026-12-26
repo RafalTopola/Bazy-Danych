@@ -21,7 +21,7 @@
   </nav>
   
 
-  <form method="get" action="{{ url_for('postacie') }}">
+  <form method="get" action="{{ url_for('postacie') }}" class="filtry">
     <input type="text" name="q" value="{{ q or '' }}" placeholder="Szukaj...">
 
     <select name="sort">
@@ -36,10 +36,10 @@
       <option value="asc" {% if direction == 'asc' %}selected{% endif %}>Rosnąco</option>
       <option value="desc" {% if direction == 'desc' %}selected{% endif %}>Malejąco</option>
     </select>
-
+    
     <button type="submit">Zastosuj</button>
     <a href="{{ url_for('postacie') }}"><button type="button">Reset</button></a>
-    <a href="{{ url_for('postacie_nowa') }}"><button type="button">Dodaj nowa postać</button></a>
+    <a href="{{ url_for('postacie_nowa') }}" class="przycisk-dodaj"><button type="button">Dodaj nową postać</button></a>
   </form>
 
 

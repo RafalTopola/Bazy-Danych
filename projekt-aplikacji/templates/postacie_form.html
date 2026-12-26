@@ -15,7 +15,7 @@
     <!-- Wyświetlanie komunikatów flash (np. błędów walidacji lub bazy) -->
     {% with messages = get_flashed_messages() %}
     {% if messages %}
-    <ul>
+    <ul class="flash">
         {% for message in messages %}
         <li>{{ message }}</li>
         {% endfor %}
@@ -26,15 +26,15 @@
 
     <form method="post">
         <p>
-            <label>Nazwa:</label><br>
+            <label>Nazwa:</label>
             <input type="text" name="nazwa" maxlength="100" value="{{ postac.nazwa or '' }}" required>
         </p>
         <p>
-            <label>Specjalizacja:</label><br>
+            <label>Specjalizacja:</label>
             <input type="text" name="specjalizacja" maxlength="100" value="{{ postac.specjalizacja or '' }}" required>
         </p>
         <p>
-            <label>Frakcja:</label><br>
+            <label>Frakcja:</label>
             <select name="frakcja_id" required>
                 <option value="" disabled {% if not postac.frakcja_id %}selected{% endif %}>-- wybierz frakcję --
                 </option>
@@ -47,7 +47,7 @@
             </select>
         </p>
         <p>
-            <label>Reputacja:</label><br>
+            <label>Reputacja:</label>
             <input type="number" name="reputacja" min="0" max="50"
                 value="{{ postac.reputacja if postac.reputacja is not none else 0 }}" required>
         </p>

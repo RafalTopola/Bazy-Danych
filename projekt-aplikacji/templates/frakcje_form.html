@@ -15,7 +15,7 @@
   <!-- Wyświetlanie komunikatów flash (np. błędów walidacji lub bazy) -->
   {% with messages = get_flashed_messages() %}
     {% if messages %}
-      <ul>
+      <ul class="flash">
         {% for message in messages %}
           <li>{{ message }}</li>
         {% endfor %}
@@ -26,15 +26,15 @@
 
   <form method="post">
     <p>
-      <label>Nazwa:</label><br>
+      <label>Nazwa:</label>
       <input type="text" name="nazwa" maxlength="100" value="{{ frakcja.nazwa or '' }}" required>
     </p>
     <p>
-      <label>Typ frakcji:</label><br>
+      <label>Typ frakcji:</label>
       <input type="text" name="typ_frakcji" maxlength="100" value="{{ frakcja.typ_frakcji or '' }}" required>
     </p>
     <p>
-      <label>Poziom wpływów:</label><br>
+      <label>Poziom wpływów:</label>
       <input
         type="number"
         name="poziom_wplywow"
@@ -45,7 +45,7 @@
       >
     </p>
     <p>
-      <label>Status:</label><br>
+      <label>Status:</label>
       <select name="status" required>
         <option value="aktywna" {% if (frakcja.status or 'aktywna') == 'aktywna' %}selected{% endif %}>
           aktywna

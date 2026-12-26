@@ -21,7 +21,7 @@
   </nav>
   
   
-  <form method="get" action="{{ url_for('frakcje') }}">
+  <form method="get" action="{{ url_for('frakcje') }}" class="filtry">
     <input type="text" name="q" value="{{ q or '' }}" placeholder="Szukaj...">
 
     <select name="sort">
@@ -39,7 +39,7 @@
 
     <button type="submit">Zastosuj</button>
     <a href="{{ url_for('frakcje') }}"><button type="button">Reset</button></a>
-    <a href="{{ url_for('frakcje_nowa') }}"><button type="button">Dodaj nowa frakcję</button></a>
+    <a href="{{ url_for('frakcje_nowa') }}" class="przycisk-dodaj"><button type="button">Dodaj nową frakcję</button></a>
   </form>
 
 

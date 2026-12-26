@@ -16,7 +16,7 @@
     <!-- Wyświetlanie komunikatów flash (np. duplikat w relacji N:M lub błąd walidacji) -->
     {% with messages = get_flashed_messages() %}
     {% if messages %}
-    <ul>
+    <ul class="flash">
         {% for message in messages %}
         <li>{{ message }}</li>
         {% endfor %}
@@ -71,7 +71,7 @@
     <h2>Przypisz postać</h2>
     <form method="post">
         <p>
-            <label>Postać:</label><br>
+            <label>Postać:</label>
             <select name="postac_id" required>
                 <option value="" disabled selected>-- wybierz postać --</option>
                 {% for p in postacie %}
@@ -80,7 +80,7 @@
             </select>
         </p>
         <p>
-            <label>Rola w kontrakcie:</label><br>
+            <label>Rola w kontrakcie:</label>
             <input type="text" name="rola_w_kontrakcie" maxlength="100" placeholder="np. wykonawca, zleceniodawca"
                 required>
         </p>
