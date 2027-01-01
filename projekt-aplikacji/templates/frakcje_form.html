@@ -12,6 +12,7 @@
 <body>
   <h1>{{ 'Nowa frakcja' if tryb == 'dodaj' else 'Edytuj frakcję' }}</h1>
 
+  
   <!-- Wyświetlanie komunikatów flash (np. błędów walidacji lub bazy) -->
   {% with messages = get_flashed_messages() %}
     {% if messages %}

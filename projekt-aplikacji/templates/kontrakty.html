@@ -21,6 +21,17 @@
   </nav>
   
 
+  {% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <ul class="flash">
+      {% for message in messages %}
+        <li>{{ message }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endwith %}
+
+
   <form method="get" action="{{ url_for('kontrakty') }}" class="filtry">
     <input type="text" name="q" value="{{ q or '' }}" placeholder="Szukaj...">
 
@@ -65,7 +76,7 @@
           <td>{{ k.dzielnica_nazwa }}</td>
           <td>{{ k.stawka_eurodolary }}</td>
           <td>{{ k.status }}</td>
-          <td><a href="{{ url_for('kontrakt_szczegoly', kontrakt_id=k.id) }}"><button type="button">Wejdz</button></a></td>
+          <td><a href="{{ url_for('kontrakt_szczegoly', kontrakt_id=k.id) }}"><button type="button">Wejdź</button></a></td>
         </tr>
       {% endfor %}
     </tbody>

@@ -2,7 +2,7 @@ from flask import Flask, render_template, request, flash, redirect, url_for
 from db import get_connection
 
 app = Flask(__name__)
-# Pieczęć do podpisywania ciasteczek (bez tego nie działa flash()
+# Pieczęć do podpisywania ciasteczek (bez tego nie działa flash())
 app.secret_key = "dev_secret_key"
 
 # Dozwolone mapowanie kolumn do sortowania (biała lista chroni ORDER BY przed SQL injection)
